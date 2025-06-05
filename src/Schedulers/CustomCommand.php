@@ -21,13 +21,13 @@ class CustomCommand extends Command
 
         $this->disableActiveRecord();
         switch ($typeJob) {
-            case 'sync':
+            case 'async':
+                dispatch($job)->onQueue($queue);
+                break;
+            default:
                 request()->headers->set(ModelCacheConst::HEADER_MODE_JOB, 'sync');
                 dispatch_sync($job);
                 request()->headers->set(ModelCacheConst::HEADER_MODE_JOB, 'sync');
-                break;
-            default:
-                dispatch($job)->onQueue($queue);
         }
 
 
